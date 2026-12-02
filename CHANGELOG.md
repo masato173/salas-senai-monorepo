@@ -1,3 +1,11 @@
+# Não lançado — dependências: atualizações de segurança sem major
+
+- **API**: `pnpm.overrides` na raiz, sempre dentro do mesmo major. Versões: body-parser 1.20.9, express 4.22.3, qs 6.16, proxy-addr 2.0.8, multer 2.5.0, engine.io 6.6, socket.io 4.8.4, socket.io-parser 4.2.7 e lodash 4.18.1. Fecha os DoS pré-autenticação do body-parser (corpo comprimido), do engine.io e do socket.io-parser (antes do JWT do handshake). O `@nestjs/*` continua em 10.4.22. Rotas, contrato e comportamento inalterados.
+- **Frontend**: react-router-dom 6.30.6 (react-router 6.30.6, @remix-run/router 1.23.4) e socket.io-parser 4.2.7 no cliente.
+- **Ferramentas** (build, testes, lint): overrides no mesmo major; o bundle do frontend não muda.
+- Os alertas que só fecham com major (zod 4, Vite 6 + vitest 4, NestJS 11, bcrypt 6, React Router 7, Turbo 2) ficam na #41.
+- **`TRUST_PROXY` na Render**: `3`, medido em 01/12/2026 (`docs/deploy.md`, seção 2.5). Limite por True-Client-IP e por e-mail: #42.
+
 # Não lançado — deploy: frontend na Vercel, API na Render (ADR-010)
 
 - **Frontend**: sai do GitHub Pages e vai para a Vercel (`https://agendasalas.com.br`), servido na raiz (sem `/salas-senai-monorepo/`). O `cd.yml` não publica mais a branch `gh-pages`, e o secret `VITE_API_URL_PROD` deixa de ser usado. O build na Vercel **falha** se `VITE_API_URL` estiver ausente, apontar para a máquina local, não for `https://` ou terminar com `/`.
