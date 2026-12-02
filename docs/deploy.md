@@ -150,7 +150,7 @@ Render → **New → Web Service** → conectar este repositório:
 | `APPS_SCRIPT_URL`        | URL `/exec` do Apps Script (sync de aulas)                                                                                                                       |
 | `APPS_SCRIPT_TOKEN`      | token do Apps Script                                                                                                                                             |
 | `CORS_ORIGIN`            | `https://agendasalas.com.br` (com `www`: `https://agendasalas.com.br,https://www.agendasalas.com.br`, sem espaço)                                                |
-| `TRUST_PROXY`            | `1` — obrigatória em produção; confirmar com o teste da seção 2.5 (pode ser `2`)                                                                                 |
+| `TRUST_PROXY`            | `3` — obrigatória em produção; **medido na Render em 01/12/2026** (seção 2.5)                                                                                    |
 
 **Não defina:**
 
@@ -189,8 +189,15 @@ CNAME que a Render indicar. O TLS é gerenciado pela Render.
 
 ### 2.5 Validar o `TRUST_PROXY`
 
-`TRUST_PROXY` é o número de proxies à frente da API (ADR-009). Na Render ele
-começa em `1` e **precisa ser medido**:
+`TRUST_PROXY` é o número de proxies à frente da API (ADR-009). Na Render o
+valor é **`3`, medido em 01/12/2026**: com 8 logins errados, cada um com um
+`X-Forwarded-For` forjado diferente, a 6ª tentativa retornou 429. O 429 na 6ª
+descarta valor alto demais (a forja não escapou). Valor baixo demais também
+daria 429, e quem descarta isso é o passo 2, pela posição do seu IP no log.
+
+O valor depende da cadeia de proxies da Render, que pode mudar sem aviso (ver
+#42). Refaça a medição abaixo se o limite de login começar a se comportar de
+forma estranha:
 
 1. Faça uma requisição do seu computador, por exemplo abrindo
    `https://api.agendasalas.com.br/health`, e procure o log dela em

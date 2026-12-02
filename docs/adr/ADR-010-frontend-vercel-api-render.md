@@ -98,6 +98,9 @@ O objetivo é ter o sistema em domínio próprio, com custo de US$ 0:
   próxima do projeto Supabase.
 - **`TRUST_PROXY` na Render** começa em `1` e precisa ser medido: o valor
   certo pode ser `2`. O procedimento está em `docs/deploy.md`.
+  - **Atualização (01/12/2026):** medido na Render, o valor é `3` (429 na 6ª
+    tentativa com `X-Forwarded-For` forjado variando). Ver `docs/deploy.md`,
+    seção 2.5, e a #42 (limite por True-Client-IP e por e-mail).
 - **Previews da Vercel** (`*.vercel.app`) não falam com a API, porque o CORS
   só libera o domínio de produção.
 - **Sourcemaps** (`build.sourcemap: true`) são publicados junto, como já
