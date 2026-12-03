@@ -1,3 +1,9 @@
+# Não lançado — dependências: ws e cross-spawn sem major
+
+- **API (Socket.IO)**: `ws` 8.23.1 em todo o repositório, via override `ws@8` (mesmo major). Fecha o #136 (DoS por pong automático). A cópia 8.21.0 do `socket.io-adapter` só montava o frame dos broadcasts; as conexões já eram aceitas pelo `engine.io` com a 8.23.1. Agora fica uma cópia só. Rotas, eventos e contrato inalterados; o bundle do frontend não muda.
+- **Ferramentas**: `cross-spawn` 7.1.2 via override `cross-spawn@7`. Fecha o #134 (injeção de comando no Windows ao chamar `.cmd`/`.bat`). Ele roda no lint, nos testes, no commitlint e no lint-staged; a Render e o CI rodam Linux. O piso é a 7.1.2: a 7.1.1 corrige outra injeção, e a 7.1.2 corrige o `%~dp0`, que o `npx.cmd` do pre-commit usa.
+- Os alertas novos que só fecham com major (tar 8, React Router 7.18.3, minimatch 11.0.8) foram para a #41.
+
 # Não lançado — dependências: atualizações de segurança sem major
 
 - **API**: `pnpm.overrides` na raiz, sempre dentro do mesmo major. Versões: body-parser 1.20.9, express 4.22.3, qs 6.16, proxy-addr 2.0.8, multer 2.5.0, engine.io 6.6, socket.io 4.8.4, socket.io-parser 4.2.7 e lodash 4.18.1. Fecha os DoS pré-autenticação do body-parser (corpo comprimido), do engine.io e do socket.io-parser (antes do JWT do handshake). O `@nestjs/*` continua em 10.4.22. Rotas, contrato e comportamento inalterados.
